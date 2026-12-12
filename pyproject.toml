@@ -1,0 +1,46 @@
+[project]
+name = "revoice"
+version = "0.1.0"
+description = "Free local Russian dubbing of any speech, driven by an AI agent through a CLI and MCP"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "demucs>=4.1",
+    "f5-tts>=1.1",
+    "faster-whisper>=1.1; sys_platform != 'darwin' or platform_machine != 'arm64'",
+    "mcp>=2.0,<3",
+    "mlx-whisper>=0.4; sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "numpy>=2.0",
+    "platformdirs>=4.0",
+    "praat-parselmouth>=0.4",
+    "ruaccent>=1.5",
+    "ruamel.yaml>=0.18,<0.19",
+    "scipy>=1.13",
+    "soundfile>=0.13",
+    "speechbrain>=1.0",
+]
+
+[project.scripts]
+revoice = "revoice.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: runs real models (set REVOICE_SLOW=1)"]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'win32'",
+    "sys_platform == 'linux'",
+]
