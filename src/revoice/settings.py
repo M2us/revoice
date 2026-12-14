@@ -14,9 +14,9 @@ from revoice.yamlio import load_yaml, save_yaml
 
 STAGES = ("asr", "tts", "stress", "vc", "separate")
 MODEL_SETS: dict[str, dict[str, str]] = {
-    "quality": {"asr": "whisper-large-v3-turbo", "tts": "f5-ru-v2", "stress": "ruaccent-turbo3.1", "vc": "seed-vc",
+    "quality": {"asr": "whisper-large-v3-turbo", "tts": "f5-ru-v4", "stress": "ruaccent-turbo3.1", "vc": "seed-vc",
                 "separate": "htdemucs"},
-    "light": {"asr": "whisper-small", "tts": "f5-ru-v2-fast", "stress": "ruaccent-tiny2.1", "vc": "seed-vc",
+    "light": {"asr": "whisper-small", "tts": "f5-ru-v4-fast", "stress": "ruaccent-tiny2.1", "vc": "seed-vc",
               "separate": "htdemucs"},
 }
 

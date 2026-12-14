@@ -32,7 +32,7 @@ def _fakes():
     """Fake engines for the quality set."""
     engines.reset()
     tts = FakeTTS()
-    engines.override("f5-ru-v2", tts)
+    engines.override("f5-ru-v4", tts)
     engines.override("whisper-large-v3-turbo", StageASR(tts))
     engines.override("ruaccent-turbo3.1", FakeAccentizer())
     engines.override("ecapa", FakeEncoder())

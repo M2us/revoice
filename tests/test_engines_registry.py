@@ -70,3 +70,13 @@ def test_get_creates_once_under_threads(monkeypatch):
     [t.start() for t in threads]
     [t.join() for t in threads]
     assert len(made) == 1
+
+
+def test_russian_f5_versions():
+    """v4_winter is registered next to v2: same repository, vocabulary and architecture, its own checkpoint; the fast
+    variants take 16 steps."""
+    v2, v4 = engines.MODELS["f5-ru-v2"], engines.MODELS["f5-ru-v4"]
+    assert v4["repo"] == v2["repo"] and v4["vocab"] == v2["vocab"] and v4["arch"] == v2["arch"]
+    assert "v4_winter" in v4["ckpt"] and "Base_v2" in v2["ckpt"]
+    assert engines.MODELS["f5-ru-v4-fast"]["ckpt"] == v4["ckpt"] and engines.MODELS["f5-ru-v4-fast"]["nfe"] == 16
+    assert v4["nfe"] == 32

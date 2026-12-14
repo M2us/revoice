@@ -33,7 +33,7 @@ def _engines(k=1.0, heard=None):
     """Install fakes for the quality set; returns the fake TTS."""
     engines.reset()
     tts = FakeTTS(k)
-    engines.override("f5-ru-v2", tts)
+    engines.override("f5-ru-v4", tts)
     engines.override("whisper-large-v3-turbo", FakeASR(heard, tts))
     engines.override("ruaccent-turbo3.1", FakeAccentizer())
     engines.override("ecapa", FakeEncoder())
@@ -182,7 +182,7 @@ def _word_engines(drop=(), boost=(), boost_seeds=None, drop_seeds=None):
     """Install word-burst fakes: every word a tone, the recogniser times them (minus the dropped ones)."""
     engines.reset()
     tts = FakeWordTTS(boost=boost, boost_seeds=boost_seeds)
-    engines.override("f5-ru-v2", tts)
+    engines.override("f5-ru-v4", tts)
     engines.override("whisper-large-v3-turbo", FakeWordASR(tts, drop=drop, drop_seeds=drop_seeds))
     engines.override("ruaccent-turbo3.1", FakeAccentizer())
     engines.override("ecapa", FakeEncoder())
@@ -201,7 +201,7 @@ def test_unmarked_line_matches_main_golden(tmp_path):
     p.set_text(line, str(meta["source_text"]))
     apply_translation(p, line, str(meta["translation"]))
     engines.reset()
-    engines.override("f5-ru-v2", FixedTTS(raw, sr))
+    engines.override("f5-ru-v4", FixedTTS(raw, sr))
     engines.override("whisper-large-v3-turbo", FakeASR(text="Не дайте им зайти с фланга! Держать строй!"))
     engines.override("ruaccent-turbo3.1", FakeAccentizer())
     engines.override("ecapa", FakeEncoder())

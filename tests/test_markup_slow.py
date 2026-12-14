@@ -41,14 +41,13 @@ def _chosen_meta(p: str) -> dict:
 @pytest.mark.slow
 @needs_game
 def test_f5_reproduces_golden_raw(tmp_path):
-    """The real F5 at seed 2 still gives the golden raw output (within 1e-3)."""
+    """The real F5 that made the golden take (meta: model, v2) at seed 2 still gives its raw output (within 1e-3)."""
     meta = load_yaml(GOLD / "meta.yaml")
     proj = Project.init(tmp_path / "p", library=Library(tmp_path / "lib"))
     proj.add_file(GAME / f"{NAME}.csmp")
     proj.set_text(LINE, str(meta["source_text"]))
     ref, ref_text = reference_for(proj, proj.line(LINE))
-    raw, _ = engines.get(active_models(load_settings())["tts"]).synthesize(str(meta["text"]), ref, ref_text,
-                                                                           seed=int(meta["seed"]))
+    raw, _ = engines.get(str(meta["model"])).synthesize(str(meta["text"]), ref, ref_text, seed=int(meta["seed"]))
     gold, _ = soundfile.read(GOLD / "raw.wav", dtype="float32")
     assert raw.shape == gold.shape and np.allclose(raw, gold, atol=1e-3)
 

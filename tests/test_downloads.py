@@ -121,3 +121,10 @@ def test_tts_entry_names_the_vocoder_source(cache):
     """The synthesis entry also says where the vocoder comes from."""
     tts = next(m for m in downloads.check()["models"] if m["stage"] == "tts")
     assert "charactr/vocos-mel-24khz" in tts["what"]
+
+
+def test_every_synthesis_model_is_described():
+    """Each F5 version a person can pick (v2 and v4, normal and fast) has its download entry."""
+    tts = [m for m, spec in engines.MODELS.items() if spec["kind"] == "tts"]
+    assert set(tts) <= set(downloads.ABOUT) and {"f5-ru-v2", "f5-ru-v4"} <= set(tts)
+    assert "v4_winter" in downloads.ABOUT["f5-ru-v4"]["what"]

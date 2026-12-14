@@ -19,7 +19,7 @@ def proj(tmp_path):
     """A line voiced with two word-burst takes; returns (project path, fake TTS)."""
     engines.reset()
     tts = FakeWordTTS()
-    engines.override("f5-ru-v2", tts)
+    engines.override("f5-ru-v4", tts)
     engines.override("whisper-large-v3-turbo", FakeWordASR(tts))
     engines.override("ruaccent-turbo3.1", FakeAccentizer())
     engines.override("ecapa", FakeEncoder())

@@ -46,7 +46,7 @@ def test_models_ops(tmp_path):
     assert ops.models_show()["model_set"] == "quality"
     ops.models_set("tts", "chatterbox-multilingual")
     assert ops.models_show()["models"]["tts"] == "chatterbox-multilingual"
-    assert ops.models_use("light")["models"]["tts"] == "f5-ru-v2-fast"
+    assert ops.models_use("light")["models"]["tts"] == "f5-ru-v4-fast"
 
 
 def test_registry_covers_ops():

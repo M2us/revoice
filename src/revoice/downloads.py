@@ -26,9 +26,17 @@ ABOUT: dict[str, dict] = {
                          "(huggingface.co/charactr/vocos-mel-24khz)", "size_mb": 1400,
                  "license": "CC-BY-NC-4.0 (только некоммерческое использование); вокодер MIT",
                  "source": "https://huggingface.co/Misha24-10/F5-TTS_RUSSIAN"},
-    "f5-ru-v2-fast": {"what": "русский синтез речи F5-TTS (те же веса, меньше шагов) и вокодер Vocos "
+    "f5-ru-v2-fast": {"what": "русский синтез речи F5-TTS v2 (те же веса, меньше шагов) и вокодер Vocos "
                               "(huggingface.co/charactr/vocos-mel-24khz)",
                       "size_mb": 1400, "license": "CC-BY-NC-4.0 (только некоммерческое использование); вокодер MIT",
+                      "source": "https://huggingface.co/Misha24-10/F5-TTS_RUSSIAN"},
+    "f5-ru-v4": {"what": "русский синтез речи F5-TTS (русское дообучение v4_winter) и вокодер Vocos "
+                         "(huggingface.co/charactr/vocos-mel-24khz)", "size_mb": 1400,
+                 "license": "CC-BY-NC-4.0 (только некоммерческое использование); вокодер MIT",
+                 "source": "https://huggingface.co/Misha24-10/F5-TTS_RUSSIAN"},
+    "f5-ru-v4-fast": {"what": "русский синтез речи F5-TTS v4_winter (те же веса, меньше шагов) и вокодер Vocos "
+                              "(huggingface.co/charactr/vocos-mel-24khz)", "size_mb": 1400,
+                      "license": "CC-BY-NC-4.0 (только некоммерческое использование); вокодер MIT",
                       "source": "https://huggingface.co/Misha24-10/F5-TTS_RUSSIAN"},
     "ruaccent-turbo3.1": {"what": "ударения RUAccent (turbo3.1)", "size_mb": 700, "license": "MIT",
                           "source": "https://huggingface.co/ruaccent/accentuator"},

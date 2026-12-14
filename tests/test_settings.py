@@ -83,8 +83,8 @@ def test_env_library_not_persisted(tmp_path, monkeypatch):
 
 
 def test_sets_cover_all_stages():
-    """Both sets name a model for every stage, F5 for synthesis."""
+    """Both sets name a model for every stage, the Russian F5 v4_winter for synthesis."""
     from revoice.settings import STAGES
     for name in ("quality", "light"):
         assert set(MODEL_SETS[name]) == set(STAGES)
-    assert MODEL_SETS["quality"]["tts"] == "f5-ru-v2" and MODEL_SETS["light"]["tts"] == "f5-ru-v2-fast"
+    assert MODEL_SETS["quality"]["tts"] == "f5-ru-v4" and MODEL_SETS["light"]["tts"] == "f5-ru-v4-fast"

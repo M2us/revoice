@@ -36,12 +36,12 @@ The models are not in this repository: they are downloaded from Hugging Face onc
 | Step | Model | Size | License |
 |---|---|---|---|
 | speech recognition | [Whisper large-v3 turbo](https://huggingface.co/mlx-community/whisper-large-v3-turbo) (MLX on a Mac, faster-whisper elsewhere) | ≈1.6 GB | MIT |
-| speech synthesis | [F5-TTS, Russian fine-tune v2](https://huggingface.co/Misha24-10/F5-TTS_RUSSIAN) and the [Vocos](https://huggingface.co/charactr/vocos-mel-24khz) vocoder | ≈1.4 GB | **CC-BY-NC-4.0**, vocoder MIT |
+| speech synthesis | [F5-TTS, Russian fine-tune v4_winter](https://huggingface.co/Misha24-10/F5-TTS_RUSSIAN) and the [Vocos](https://huggingface.co/charactr/vocos-mel-24khz) vocoder | ≈1.4 GB | **CC-BY-NC-4.0**, vocoder MIT |
 | word stress | [RUAccent](https://huggingface.co/ruaccent/accentuator) turbo3.1 | ≈0.7 GB | MIT |
 | voice print | [SpeechBrain ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb) | ≈90 MB | Apache-2.0 |
 | voice apart from background | [Demucs htdemucs](https://huggingface.co/adefossez/HTDemucs) | ≈85 MB | MIT |
 
-About 3.9 GB in total. The `light` set (`revoice models use light`) takes Whisper small and RUAccent tiny2.1, about 2.5 GB in total.
+About 3.9 GB in total. The `light` set (`revoice models use light`) takes Whisper small, RUAccent tiny2.1 and F5 with 16 steps instead of 32, about 2.5 GB in total. The earlier Russian F5 v2 stays available: `revoice models set tts f5-ru-v2` (takes are reproduced exactly only by the version that made them).
 
 **Important:** the author of the Russian F5-TTS weights published them under CC-BY-NC-4.0, that is for non-commercial use only. This applies to the dubbing you make, not to the revoice code.
 
@@ -165,6 +165,7 @@ Spans nest. English names work too: `[pause 2s]`, `[breath]`, `{faster: …}`, `
 ## Design notes
 
 - **Why F5-TTS.** Russian F5-TTS, Qwen3-TTS and Chatterbox were compared on game radio lines (November 2026): F5 gave clean takes every time, the closest voice, and it understands `+` stress marks. Voice transfer with Seed-VC on top made the speech sound foreign.
+- **Why v4_winter.** Compared with the Russian F5 v2 on the same lines and seeds (December 2026) it sounded the same or slightly better, made half the recognition errors and spoke more compactly: on a film excerpt 2 lines of 15 needed the full speed-up instead of 6, and 1 Russian line ran into the next instead of 3.
 - **F5 speaks at its own pace.** Forcing a length inside F5 made the speech sluggish and ate the pauses, so the length is fitted afterwards (trimmed pauses, at most 1.15 times faster).
 - **Takes are a lottery.** Any change of text or seed gives a different take; a take is reproduced exactly from its seed and text. Five takes are made by default and scored: recognition errors 0.5, voice smoothness 0.15, melody 0.15, length 0.1, voice similarity 0.1.
 - **Measured, not added.** The sound is matched to the original by measurement rather than by adding an effect.
